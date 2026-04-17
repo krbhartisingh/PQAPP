@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "273066519997",
+    "project_id": "padhaq-2b6e8",
+    "storage_bucket": "padhaq-2b6e8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:273066519997:android:159f8a6171d9bfe90936d4",
+        "android_client_info": {
+          "package_name": "com.padhaq.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSy00000000000000000000000000000000000"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,268 @@
+# React Native Project Rules for PadhaQ
+
+## Package Manager
+- ALWAYS use `npm` as the package manager (never pnpm or yarn)
+- Use `npm install`, `npm install <package>`, `npm uninstall <package>` for package management
+- Use `npm start` for Metro bundler
+- Use `npx react-native run-android` for Android
+- Use `npx react-native run-ios` for iOS
+
+## Project Structure
+- This is a React Native 0.80.1 project
+- React version: 19.1.0
+- Node.js version: >=18
+- Uses JavaScript (.js, .jsx) files (TypeScript config exists but codebase uses JS)
+- Main entry point: `index.js` -> `App.tsx`
+
+## Code Style & Standards
+- Use JavaScript/JSX for all files (.js for utilities/services, .jsx for React components)
+- Follow React Native best practices and conventions
+- Use functional components with hooks (no class components)
+- Use default exports for components, named exports for utilities and constants
+- Follow ESLint and Prettier configurations already in the project
+- Use single quotes for strings (configured in Prettier)
+- Trailing commas where applicable
+
+## File Organization
+- Components: `src/components/` - organized by feature/category
+- Screens: `src/screens/` - organized by feature
+- Services: `src/services/` - business logic and data layer
+- Utils: `src/utils/` - helper functions and utilities
+- Constants: `src/constants/` - theme, colors, sizes, etc.
+- Context: `src/context/` - React Context providers
+- API: `src/api/` - API service integrations
+- Config: `src/config/` - configuration files
+- Use PascalCase for component files (e.g., `CameraScreen.jsx`, `CustomAppBar.jsx`)
+- Use camelCase for utility and service files (e.g., `authHelpers.js`, `AuthService.js`)
+
+## React Native Specific Rules
+- Always use `StyleSheet.create()` for styles instead of inline styles
+- Use React Native components (View, Text, ScrollView, etc.) instead of HTML elements
+- Handle platform-specific code using `Platform.OS === 'ios'` or `Platform.OS === 'android'`
+- Use SafeAreaView or SafeAreaProvider for handling safe areas (already configured in the project)
+- Prefer React Native's built-in components over third-party when possible
+- Use theme constants from `src/constants/theme.js` (COLORS, SIZES, FONTS, SHADOWS)
+
+## Navigation
+- Uses React Navigation v7 (@react-navigation/native, @react-navigation/stack, @react-navigation/bottom-tabs)
+- Navigation structure defined in `App.tsx`
+- Custom navigation components: `CustomTabNavigator`, `CustomAppBar`, `CustomHomeAppBar`, `CustomQuizAppBar`
+
+## State Management
+- Uses React Context API (`src/context/AuthContext.js`)
+- Uses React hooks (useState, useEffect, useContext, etc.)
+- Local state management with useState for component-level state
+
+## Data Storage
+- SQLite for local database (`react-native-sqlite-storage`)
+- AsyncStorage for simple key-value storage (`@react-native-async-storage/async-storage`)
+- Database services in `src/services/DatabaseService.js` and `DatabaseInitService.js`
+
+## Firebase Integration
+- Firebase App: `@react-native-firebase/app`
+- Firebase Messaging: `@react-native-firebase/messaging`
+- Push notifications handled via `src/services/PushNotificationService.js`
+- Firebase initialization in `App.tsx`
+
+## iOS Development
+- CocoaPods dependencies must be installed before building iOS
+- Always run `pod install` from the `ios/` directory when dependencies change
+- Use `PadhaQ.xcworkspace` (not .xcodeproj) when opening in Xcode
+- Native iOS code is in Swift (AppDelegate.swift)
+- Project name: PadhaQ
+
+## Android Development
+- Native Android code is in Kotlin (MainActivity.kt, MainApplication.kt)
+- Ensure Android build tools and SDK are properly configured
+- Gradle build files should not be manually edited unless necessary
+- Project name: PadhaQ
+
+## Dependencies
+- When adding new React Native libraries, check if they require native linking
+- For native modules, ensure both iOS (CocoaPods) and Android (Gradle) are updated
+- Prefer libraries that support React Native 0.80+ and React 19+
+- Key libraries:
+  - React Navigation for navigation
+  - Firebase for backend services
+  - React Native Image Picker/Crop Picker for image handling
+  - React Native Reanimated for animations
+  - Notifee for local notifications
+
+## Image Handling
+- Use `react-native-image-picker` for camera/gallery access
+- Use `react-native-image-crop-picker` for image cropping
+- Image processing and OCR logic in `src/api/VisionService.js`
+
+## Testing
+- Use Jest for unit tests (already configured)
+- Test files should be in `__tests__/` directory or co-located with `*.test.js`/`*.test.jsx`
+- Follow existing test patterns in the project
+
+## Git & Version Control
+- Do not commit `node_modules/`, `Pods/`, `build/`, or other generated files
+- Commit `package-lock.json`
+- Follow .gitignore conventions for React Native projects
+
+## Performance
+- Use `React.memo()` for expensive components when appropriate
+- Use `useMemo()` and `useCallback()` judiciously to avoid unnecessary re-renders
+- Lazy load screens/components when possible using React.lazy() or dynamic imports
+- Optimize images and assets for mobile
+- Use native driver for animations when possible (React Native Reanimated)
+
+## Error Handling
+- Always handle errors appropriately with try-catch blocks
+- Provide user-friendly error messages
+- Use proper error boundaries for React components when needed
+- Handle network errors gracefully
+
+## Code Quality
+- Write self-documenting code with clear variable and function names
+- Add comments for complex logic or business rules
+- Keep functions small and focused on a single responsibility
+- Avoid deep nesting when possible
+- Follow existing patterns in the codebase
+
+## Component Architecture
+- Separate concerns: logic, UI, and animations
+- Use custom hooks for reusable logic (see `src/components/camerascreen/hooks/`)
+- Keep components modular and reusable
+- Use composition over inheritance
+
+## When Making Changes
+1. Always check for existing similar code patterns in the project
+2. Maintain consistency with existing code style
+3. Test changes on both iOS and Android when applicable
+4. Ensure ESLint passes (`npm run lint`)
+5. Follow Prettier formatting rules
+6. Check that navigation structure is properly updated if adding new screens
+
+## Platform-Specific Considerations
+- Test on both iOS and Android simulators/devices
+- Consider different screen sizes and orientations
+- Handle platform-specific UI differences gracefully
+- Be aware of iOS and Android design guidelines
+- Handle safe areas appropriately
+
+## Security
+- Never commit sensitive information (API keys, passwords, tokens, keystores)
+- Use secure storage for sensitive data (AsyncStorage for non-sensitive, secure storage libraries for sensitive)
+- Validate all user inputs
+- Follow React Native security best practices
+- Keep Firebase credentials secure
+
+## Services Architecture
+- Services are organized by domain (Auth, Quiz, Database, Notification, etc.)
+- Services use classes or plain functions/objects
+- Database operations should go through service layer, not directly
+- API calls should be in `src/api/` directory
+
+## Theme & Styling
+- Use theme constants from `src/constants/theme.js`
+- COLORS: primary, secondary, status colors, text colors, backgrounds
+- SIZES: font sizes, spacing, border radius, icon sizes
+- FONTS: font families
+- SHADOWS: shadow configurations
+- Always reference theme constants instead of hardcoding values
+
+## Notification Handling
+- Push notifications: Firebase Cloud Messaging
+- Local notifications: Notifee
+- Notification services in `src/services/NotificationService.js` and `PushNotificationService.js`
+- Notification UI components: `NotificationBadge`, `NotificationCard`, `NotificationScreen`
+
+## AI Services & API Integration
+- API configuration in `src/config/api.js`
+- Google Cloud Vision API: Text extraction from images (`src/api/VisionService.js`)
+- OpenAI API: GPT-3.5-turbo for quiz generation (`src/api/OpenAIService.js`)
+- Gemini AI API: Alternative AI service for quiz generation (`src/api/GeminiAIService.js`)
+- Dummy data service for testing: `src/api/DummyDataService.js`
+- Base API URL: `https://padhaq.com/api`
+- Auth API endpoints: `/user/auth/send-otp`, `/user/auth/verify-otp`, `/user/auth/login`, `/user/auth/register`, `/user/auth/resend-otp`
+- Profile API endpoints: `/user/profile`
+- Use `authAPIClient` from `src/config/api.js` for authenticated API calls
+- API error handling with `AuthAPIError` class
+- Request timeout: 30 seconds default
+
+## Quiz System
+- Quiz generation from scanned images using AI (OpenAI/Gemini)
+- Quiz options modal: `src/components/QuizOptionsModal.jsx`
+- Quiz by Topic feature: `src/components/quizby/` - exam/subject/topic selection
+- Exam data structure in `src/data/examData.js`:
+  - Exams: JEE, NEET, CAT, GATE, SSC, Banking, UPSC, Class 10/11/12
+  - Subjects organized by exam type
+  - Topics organized by subject
+- Quiz screens: `QuizScreen.jsx`, `QuizCompleteScreen.jsx`, `ReviewAnswersScreen.jsx`
+- Quiz services: `QuizService.js`, `QuizHistoryService.js`
+- Quiz storage: SQLite database via DatabaseService
+- Quiz options: Number of questions (5 or 10), language (English/Hindi), difficulty level
+- Quiz timer support with time limits
+- Answer review and explanation display
+
+## Wallet & Credits System
+- Wallet/credits system for quiz generation
+- Quiz generation requires credits
+- Transaction tracking for credits/coins
+- Wallet balance stored in user profile
+- Credit deduction on quiz generation
+- Referral system for earning credits
+
+## Authentication & User Management
+- Phone-based authentication with OTP
+- Auth service: `src/services/AuthService.js`
+- Auth context: `src/context/AuthContext.js`
+- OTP verification with bottom sheet: `src/components/auth/OTPBottomSheet.jsx`
+- Login/Register screens: `src/screens/auth/LoginScreen.jsx`, `src/screens/auth/RegisterScreen.jsx`
+- Session management with AsyncStorage
+- User profile management: `ProfileScreen.jsx`, `src/services/ProfileService.js`
+- Delete account functionality: `DeleteAccountScreen.jsx`
+- Account verification status tracking
+
+## Performance & Analytics
+- Performance tracking: `PerformanceScreen.jsx`, `src/services/PerformanceService.js`
+- Quiz history: `QuizHistoryScreen.jsx`, `src/services/QuizHistoryService.js`
+- Stats tracking: total quizzes, average score, time spent, streak days
+- Performance metrics stored in SQLite and synced with backend
+
+## Camera & Image Processing Flow
+- Camera screen component structure: `src/components/camerascreen/`
+- Main component: `CameraScreen.jsx` (orchestrates all sub-components)
+- Custom hooks: `useCameraLogic.js` (business logic), `useCameraAnimation.js` (animations)
+- Image preview: `ImagePreview.jsx`
+- Action buttons: `ActionButtons.jsx` (camera + generate quiz)
+- Processing overlay: `ProcessingOverlay.jsx` (loading states)
+- Extracted text section: `ExtractedTextSection.jsx`
+- Image picker modal: `ImagePickerModal.jsx` (camera/gallery selection)
+- Recent quizzes section: `RecentQuizzesSection.jsx`
+- Image flow: Capture/Select -> Process -> Extract Text -> Generate Quiz
+
+## App Screens Structure
+- Main tabs: Home (Camera), History, Performance, Profile
+- Home screen: Camera screen with image capture and quiz generation
+- History screen: Quiz history with filters and search
+- Performance screen: Analytics and statistics
+- Profile screen: User profile, settings, logout
+- Additional screens: Quiz, Quiz Complete, Review Answers, Notifications, Help & Support, About, Delete Account
+
+## Component Patterns & Architecture
+- Custom App Bars: `CustomAppBar.jsx`, `CustomHomeAppBar.jsx`, `CustomQuizAppBar.jsx`
+- Custom Tab Navigator: `CustomTabNavigator.jsx`
+- Custom Bottom Sheet: `CustomBottomSheet.jsx`
+- Quiz components: `QuizCard.jsx`, `QuizDetailsModal.jsx`, `QuizOptionsModal.jsx`
+- Quiz by Topic components: Exam/Subject/Topic/Language/Time selection bottom sheets
+- Separation of concerns: Logic hooks, animation hooks, UI components
+
+## Database Schema
+- SQLite database for local storage
+- Tables: quizzes, quiz_attempts, questions, user_profiles, notifications
+- Database initialization: `DatabaseInitService.js`
+- Database operations: `DatabaseService.js`
+- AsyncStorage for simple key-value pairs (tokens, preferences, etc.)
+
+## API Response Handling
+- Consistent response format: `{ success: boolean, message: string, data: object }`
+- Error handling with proper status codes
+- Network error handling with retry logic
+- Request/response logging for debugging
+- Token-based authentication with Bearer tokens
+
